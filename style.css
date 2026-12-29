@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+:root{--gold:#e8c879;--ink:#172333;--panel:#172638;--blue:#31516a}
+body{margin:0;background:#101a27;color:#f6f0df;font-family:"Yu Gothic",Meiryo,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:#fff;background:#29445a;border:1px solid #71869a;border-radius:7px;padding:10px 14px}
+button:hover{background:#3b607b}
+#game{max-width:1100px;margin:auto;padding:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #526273;margin-bottom:14px}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold)}
+#topStatus{font-size:13px;color:#bdc9d2}
+.screen{position:relative}
+.hidden{display:none!important}
+.title-screen{min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 35%,#395a72,#17283b 55%,#101a27);border:1px solid #637486;border-radius:14px;overflow:hidden}
+.title-art{text-align:center;padding:35px 10px 25px;position:relative}
+.moon{width:110px;height:110px;border-radius:50%;background:#f1d99a;box-shadow:0 0 50px #e9d28a88;margin:0 auto 20px}
+.title-logo{font-family:Georgia,serif;font-size:clamp(38px,8vw,76px);line-height:.9;font-weight:bold;letter-spacing:4px;color:#fff1c7;text-shadow:0 4px 0 #815f39,0 8px 18px #000}
+.title-logo span{font-size:.63em;letter-spacing:8px}
+.title-sub{margin-top:18px;color:#e4cf9b;letter-spacing:4px}
+.main-btn{background:#9b7136;border-color:#f1d28b;min-width:220px;font-weight:bold}
+.sub-btn{min-width:220px}
+.hint,.small{font-size:12px;color:#b8c6d0;line-height:1.8}
+.game-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:14px}
+.map-panel,.side-panel{background:var(--panel);border:1px solid #52687b;border-radius:10px;padding:10px}
+#world{display:block;width:100%;height:auto;image-rendering:pixelated;background:#5b9852;border-radius:5px}
+.map-caption{display:flex;justify-content:space-between;padding:8px 3px 0;color:var(--gold);font-size:13px}
+.panel-title{font-weight:bold;color:var(--gold);border-bottom:1px solid #526273;padding:8px 0;margin-bottom:8px}
+.member{padding:8px;background:#22394d;border-radius:7px;margin-bottom:7px;font-size:13px}
+.member-head{display:flex;justify-content:space-between;font-weight:bold}
+.statline{display:flex;justify-content:space-between;color:#c7d3dc;margin-top:5px;font-size:12px}
+.mini-track,.hp-track{height:7px;background:#101a27;border-radius:8px;overflow:hidden;margin-top:4px}
+.mini-fill{height:100%;background:#5fc17b}.mp-fill{height:100%;background:#58a9df}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.menu-grid button{padding:8px 4px}
+.message-box{position:absolute;left:5%;right:5%;bottom:10px;background:#132337f5;border:2px solid #e8c879;border-radius:10px;padding:14px 16px;box-shadow:0 8px 30px #0009}
+.message-box p{margin:0 0 12px;line-height:1.7;min-height:28px}
+.message-box button{display:block;margin-left:auto}
+.mobile-controls{display:none;justify-content:space-between;align-items:center;padding:12px 5px}
+.dpad{text-align:center}.dpad>button{width:48px}.dpad div{display:flex;gap:5px}
+.dpad div button{width:48px}.action-pad{height:55px;background:#805c34;border-color:#e8c879}
+.battle-header{display:flex;justify-content:space-between;color:var(--gold);padding:10px}
+.battle-stage{min-height:250px;background:linear-gradient(#243f55,#486b63);border:1px solid #657b83;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px}
+.enemy-sprite{font-size:100px;color:#8de0a0;text-shadow:0 8px 0 #27634b,0 15px 25px #0008;line-height:1}
+.enemy-name{text-align:center;font-weight:bold}.hp-track{width:180px;height:10px}.hp-fill{height:100%;background:#d85c52;width:100%}.hp-text{text-align:center;font-size:11px;margin-top:4px}
+.battle-log{background:#142438;border:1px solid #52687b;border-radius:8px;padding:12px;margin:10px 0;min-height:55px}
+.battle-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.battle-party{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.battle-member{background:#20364a;border-radius:7px;padding:8px;font-size:12px}
+.battle-commands{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:5}
+.modal-card{position:relative;background:#1b2d40;border:2px solid var(--gold);border-radius:12px;padding:20px;width:min(520px,100%);max-height:85vh;overflow:auto}
+.modal-card h2{margin:0 35px 15px 0;color:var(--gold)}
+.close-btn{position:absolute;right:12px;top:10px;font-size:22px;padding:2px 10px}
+.modal-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #40566a;font-size:13px}
+.modal-row button{padding:6px 10px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:720px){#game{padding:7px}.game-layout{grid-template-columns:1fr}.side-panel{display:none}.mobile-controls{display:flex}.battle-bottom{grid-template-columns:1fr}.battle-stage{min-height:190px}.enemy-sprite{font-size:76px}.title-screen{min-height:80vh}.topbar{font-size:12px}}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FANTASY CHRONICLES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game">
+    <header class="topbar">
+      <div class="brand">FANTASY CHRONICLES</div>
+      <div id="topStatus">星の結晶を探す旅</div>
+    </header>
+
+    <section id="titleScreen" class="screen title-screen">
+      <div class="title-art">
+        <div class="moon"></div>
+        <div class="title-logo">FANTASY<br><span>CHRONICLES</span></div>
+        <div class="title-sub">— 星の結晶と失われた光 —</div>
+      </div>
+      <button id="newGameBtn" class="main-btn">はじめから</button>
+      <button id="continueBtn" class="sub-btn">つづきから</button>
+      <p class="hint">PC：矢印キー / WASDで移動　決定：Enter・Space</p>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-layout">
+        <div class="map-panel">
+          <canvas id="world" width="640" height="448" aria-label="冒険フィールド"></canvas>
+          <div class="map-caption"><span id="areaName">始まりの村</span><span id="coordHint">探索中</span></div>
+        </div>
+        <aside class="side-panel">
+          <div class="panel-title">パーティー</div>
+          <div id="partyStatus"></div>
+          <div class="panel-title">冒険メニュー</div>
+          <div class="menu-grid">
+            <button data-menu="status">つよさ</button>
+            <button data-menu="items">どうぐ</button>
+            <button data-menu="equipment">そうび</button>
+            <button data-menu="save">セーブ</button>
+          </div>
+          <div class="panel-title">操作方法</div>
+          <p class="small">移動：矢印キー / WASD<br>調べる・会話：Space / Enter<br>メニュー：画面下のボタン</p>
+        </aside>
+      </div>
+      <div class="mobile-controls">
+        <div class="dpad">
+          <button data-move="up">▲</button>
+          <div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div>
+        </div>
+        <button id="talkBtn" class="action-pad">決定 / 調べる</button>
+      </div>
+      <div id="messageBox" class="message-box hidden">
+        <p id="messageText"></p>
+        <button id="messageNext">つづける ▶</button>
+      </div>
+    </section>
+
+    <section id="battleScreen" class="screen hidden">
+      <div class="battle-header"><span id="battleArea">草原</span><span>— ENCOUNTER —</span></div>
+      <div class="battle-stage">
+        <div id="enemySprite" class="enemy-sprite">●</div>
+        <div><div id="enemyName" class="enemy-name">スライム</div><div class="hp-track"><div id="enemyHpBar" class="hp-fill"></div></div><div id="enemyHpText" class="hp-text"></div></div>
+      </div>
+      <div id="battleLog" class="battle-log">モンスターがあらわれた！</div>
+      <div class="battle-bottom">
+        <div id="battleParty" class="battle-party"></div>
+        <div id="battleCommands" class="battle-commands">
+          <button data-command="attack">たたかう</button>
+          <button data-command="magic">じゅもん</button>
+          <button data-command="item">どうぐ</button>
+          <button data-command="run">にげる</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="modal" class="modal hidden">
+      <div class="modal-card">
+        <button id="closeModal" class="close-btn">×</button>
+        <h2 id="modalTitle">メニュー</h2>
+        <div id="modalContent"></div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
