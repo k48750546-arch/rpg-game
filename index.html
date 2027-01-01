@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -27,9 +28,13 @@
     <section id="gameScreen" class="screen hidden">
       <div class="game-layout">
         <div class="map-panel">
-          <canvas id="world" width="640" height="448" aria-label="冒険フィールド"></canvas>
-          <div class="map-caption"><span id="areaName">始まりの村</span><span id="coordHint">探索中</span></div>
+          <canvas id="world" width="640" height="448"></canvas>
+          <div class="map-caption">
+            <span id="areaName">始まりの村</span>
+            <span id="coordHint">探索中</span>
+          </div>
         </div>
+
         <aside class="side-panel">
           <div class="panel-title">パーティー</div>
           <div id="partyStatus"></div>
@@ -41,16 +46,25 @@
             <button data-menu="save">セーブ</button>
           </div>
           <div class="panel-title">操作方法</div>
-          <p class="small">移動：矢印キー / WASD<br>調べる・会話：Space / Enter<br>メニュー：画面下のボタン</p>
+          <p class="small">
+            移動：矢印キー / WASD<br>
+            調べる・会話：Space / Enter
+          </p>
         </aside>
       </div>
+
       <div class="mobile-controls">
         <div class="dpad">
           <button data-move="up">▲</button>
-          <div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div>
+          <div>
+            <button data-move="left">◀</button>
+            <button data-move="down">▼</button>
+            <button data-move="right">▶</button>
+          </div>
         </div>
         <button id="talkBtn" class="action-pad">決定 / 調べる</button>
       </div>
+
       <div id="messageBox" class="message-box hidden">
         <p id="messageText"></p>
         <button id="messageNext">つづける ▶</button>
@@ -58,10 +72,19 @@
     </section>
 
     <section id="battleScreen" class="screen hidden">
-      <div class="battle-header"><span id="battleArea">草原</span><span>— ENCOUNTER —</span></div>
+      <div class="battle-header">
+        <span id="battleArea">草原</span>
+        <span>— ENCOUNTER —</span>
+      </div>
       <div class="battle-stage">
         <div id="enemySprite" class="enemy-sprite">●</div>
-        <div><div id="enemyName" class="enemy-name">スライム</div><div class="hp-track"><div id="enemyHpBar" class="hp-fill"></div></div><div id="enemyHpText" class="hp-text"></div></div>
+        <div>
+          <div id="enemyName" class="enemy-name">スライム</div>
+          <div class="hp-track">
+            <div id="enemyHpBar" class="hp-fill"></div>
+          </div>
+          <div id="enemyHpText" class="hp-text"></div>
+        </div>
       </div>
       <div id="battleLog" class="battle-log">モンスターがあらわれた！</div>
       <div class="battle-bottom">
@@ -83,6 +106,7 @@
       </div>
     </section>
   </main>
+
   <script src="game.js"></script>
 </body>
 </html>
